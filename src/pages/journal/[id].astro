@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import { getJournal } from '../../lib/content';
+import { getJournal, url } from '../../lib/content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
@@ -17,7 +17,7 @@ const { Content } = await render(entry);
   eyebrow={entry.data.eyebrow}
   meta={`${entry.data.kind} · ${entry.data.year}`}
   description={entry.data.dek}
-  back={{ href: '/#journal', label: 'Journal' }}
+  back={{ href: url('/#journal'), label: 'Journal' }}
 >
   <Content />
 </ArticleLayout>

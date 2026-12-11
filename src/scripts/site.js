@@ -76,7 +76,7 @@ if (sections.length) {
     (entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
-          navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '/#' + en.target.id));
+          navLinks.forEach((a) => a.classList.toggle('is-active', a.hash === '#' + en.target.id));
         }
       });
     },

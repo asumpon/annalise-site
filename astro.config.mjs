@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Set `site` to your real domain before launch (used for canonical URLs / social previews).
+// Deployed as a GitHub Pages project site: https://asumpon.github.io/annalise-site/
+// If you move to a custom domain, set `site` to it and delete the `base` line.
 export default defineConfig({
-  site: 'https://annalise.dev',
+  site: 'https://asumpon.github.io',
+  base: '/annalise-site',
 });

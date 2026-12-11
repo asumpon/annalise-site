@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getJournal, getWork, getIndex, email } from '../lib/content';
+import { getJournal, getWork, getIndex, email, url } from '../lib/content';
 
 const journal = await getJournal();
 const work = await getWork();
@@ -29,18 +29,18 @@ const kinds = ['All', ...new Set(index.map((i) => i.kind))];
         I’m an AI engineer in New York, interested in technology, human dignity, and the art of living. This is a space for my work, thoughts, and curiosities.
       </p>
 
-      <a class="link rise" style="--d:5" href="/note/">A note from the author <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="link rise" style="--d:5" href={url('/note/')}>A note from the author <span class="arrow" aria-hidden="true">↗</span></a>
     </section>
 
     <section class="featured reveal" aria-label="Featured writing">
       <article class="featured__main">
         <p class="eyebrow">{lead.data.eyebrow}</p>
         <h2>{lead.data.title}</h2>
-        <a class="link" href={`/journal/${lead.id}/`} data-cursor="Read">Read the essay <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="link" href={url(`/journal/${lead.id}/`)} data-cursor="Read">Read the essay <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
       <aside class="featured__side">
         {sideItems.map((i) => (
-          <a class="side-item" href={`/journal/${i.id}/`} data-cursor="Read">
+          <a class="side-item" href={url(`/journal/${i.id}/`)} data-cursor="Read">
             <span class="eyebrow" style="display:block">{i.data.eyebrow}</span>
             <h3>{i.data.title}</h3>
           </a>
@@ -60,7 +60,7 @@ const kinds = ['All', ...new Set(index.map((i) => i.kind))];
     <ul class="journal">
       {journal.map((j, n) => (
         <li class="reveal" style={`--rd:${n * 90}ms`}>
-          <a class="card" href={`/journal/${j.id}/`} data-cursor="Read">
+          <a class="card" href={url(`/journal/${j.id}/`)} data-cursor="Read">
             <span>
               <span class="eyebrow">{j.data.kind} · {j.data.year}</span>
               <h3>{j.data.title}</h3>
@@ -105,7 +105,7 @@ const kinds = ['All', ...new Set(index.map((i) => i.kind))];
     <ul class="rows">
       {work.map((w, n) => (
         <li class="reveal" style={`--rd:${n * 90}ms`}>
-          <a class="row" href={`/work/${w.id}/`} data-preview={w.id} data-cursor="Open">
+          <a class="row" href={url(`/work/${w.id}/`)} data-preview={w.id} data-cursor="Open">
             <span class="row__no">0{n + 1}</span>
             <span>
               <span class="row__title">{w.data.title}</span>
