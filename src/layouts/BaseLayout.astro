@@ -1,0 +1,84 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Flower from '../components/Flower.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Annalise — AI engineer, writer, maker',
+  description = 'Personal thesis: to live with intention, create with conviction, and expand the possibilities of others.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf6f1" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <!-- Flower mark, reused everywhere via <use href="#flower"> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="flower" viewBox="0 0 100 100">
+        <g fill="currentColor">
+          <circle cx="50" cy="50" r="30"></circle>
+          <circle cx="50" cy="22" r="22"></circle>
+          <circle cx="76.6" cy="41.3" r="22"></circle>
+          <circle cx="66.5" cy="72.7" r="22"></circle>
+          <circle cx="33.5" cy="72.7" r="22"></circle>
+          <circle cx="23.4" cy="41.3" r="22"></circle>
+        </g>
+        <g fill="var(--petal-inner, #efdcc4)">
+          <circle cx="50" cy="30" r="11"></circle>
+          <circle cx="69" cy="43.8" r="11"></circle>
+          <circle cx="61.8" cy="66.2" r="11"></circle>
+          <circle cx="38.2" cy="66.2" r="11"></circle>
+          <circle cx="31" cy="43.8" r="11"></circle>
+          <circle cx="50" cy="50" r="17"></circle>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#c9a27e"></circle>
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+
+    <!-- Floating generative preview for the work list -->
+    <div class="preview" id="preview" aria-hidden="true"></div>
+    <!-- Cursor follower -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+    <!-- Scroll-driven flower -->
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top"><Flower /></button>
+
+    <noscript><p style="padding:2rem;text-align:center">This site is best experienced with JavaScript enabled.</p></noscript>
+
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

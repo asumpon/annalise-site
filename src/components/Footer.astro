@@ -1,0 +1,13 @@
+---
+import Flower from './Flower.astro';
+import { email, links } from '../lib/content';
+---
+
+<footer class="site-footer">
+  <a class="footer__left" href={`mailto:${email}`}>Correspondence</a>
+  <a class="footer__flower" href="#top" aria-label="Back to top"><Flower /></a>
+  <nav class="footer__right" aria-label="Elsewhere">
+    <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a href={links.github} target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>

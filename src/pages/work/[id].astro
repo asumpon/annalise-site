@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import { getWork } from '../../lib/content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getWork();
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  eyebrow={entry.data.eyebrow}
+  meta={`Work · ${entry.data.year}`}
+  description={entry.data.dek}
+  back={{ href: '/#work', label: 'Work' }}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getJournal, getWork, getIndex, email } from '../lib/content';
+
+const journal = await getJournal();
+const work = await getWork();
+const index = await getIndex();
+
+const [lead, ...rest] = journal;
+const sideItems = rest.slice(0, 2);
+const kinds = ['All', ...new Set(index.map((i) => i.kind))];
+---
+
+<BaseLayout>
+  <!-- ============ STAGE: hero + featured, with the living garden behind ============ -->
+  <div class="stage" id="top">
+    <canvas id="garden" aria-hidden="true"></canvas>
+
+    <section class="hero">
+      <p class="eyebrow hero__eyebrow rise" style="--d:0">Personal thesis / 2027</p>
+
+      <h1 class="hero__title" aria-label="To live with intention, create with conviction, and expand the possibilities of others.">
+        <span class="rise" style="--d:1" aria-hidden="true">To live with <em class="wave">intention</em>,</span>
+        <span class="rise" style="--d:2" aria-hidden="true">create with <em class="wave">conviction</em>, and</span>
+        <span class="rise" style="--d:3" aria-hidden="true">expand the possibilities of others.</span>
+      </h1>
+
+      <p class="hero__lede rise" style="--d:4">
+        I’m an AI engineer in New York, interested in technology, human dignity, and the art of living. This is a space for my work, thoughts, and curiosities.
+      </p>
+
+      <a class="link rise" style="--d:5" href="/note/">A note from the author <span class="arrow" aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="featured reveal" aria-label="Featured writing">
+      <article class="featured__main">
+        <p class="eyebrow">{lead.data.eyebrow}</p>
+        <h2>{lead.data.title}</h2>
+        <a class="link" href={`/journal/${lead.id}/`} data-cursor="Read">Read the essay <span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+      <aside class="featured__side">
+        {sideItems.map((i) => (
+          <a class="side-item" href={`/journal/${i.id}/`} data-cursor="Read">
+            <span class="eyebrow" style="display:block">{i.data.eyebrow}</span>
+            <h3>{i.data.title}</h3>
+          </a>
+        ))}
+      </aside>
+    </section>
+
+    <p class="hint" id="hint" aria-hidden="true">Click anywhere to plant something</p>
+  </div>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="section" id="journal" aria-labelledby="journal-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">Journal</p>
+      <h2 id="journal-title">Essays &amp; <em>field notes</em>.</h2>
+    </header>
+    <ul class="journal">
+      {journal.map((j, n) => (
+        <li class="reveal" style={`--rd:${n * 90}ms`}>
+          <a class="card" href={`/journal/${j.id}/`} data-cursor="Read">
+            <span>
+              <span class="eyebrow">{j.data.kind} · {j.data.year}</span>
+              <h3>{j.data.title}</h3>
+            </span>
+            <span class="card__dek">{j.data.dek}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ============ INDEX ============ -->
+  <section class="section" id="index" aria-labelledby="index-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">Index</p>
+      <h2 id="index-title">Everything, <em>in order</em>.</h2>
+    </header>
+    <div class="filters reveal" role="group" aria-label="Filter the index">
+      {kinds.map((k, n) => (
+        <button class="chip" type="button" data-filter={k} aria-pressed={n === 0 ? 'true' : 'false'}>{k}</button>
+      ))}
+    </div>
+    <ul class="index" id="index-list">
+      {index.map((i) => (
+        <li data-kind={i.kind}>
+          <a class="irow" href={i.href} data-cursor="Open">
+            <span class="irow__year">{i.year}</span>
+            <span class="irow__title">{i.title.replace(/\.$/, '')}</span>
+            <span class="irow__kind">{i.kind}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">Things I’ve <em>made</em>.</h2>
+    </header>
+    <ul class="rows">
+      {work.map((w, n) => (
+        <li class="reveal" style={`--rd:${n * 90}ms`}>
+          <a class="row" href={`/work/${w.id}/`} data-preview={w.id} data-cursor="Open">
+            <span class="row__no">0{n + 1}</span>
+            <span>
+              <span class="row__title">{w.data.title}</span>
+              <span class="row__dek">{w.data.dek}</span>
+            </span>
+            <span class="row__year">{w.data.year}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <header class="section__head reveal">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">A little <em>context</em>.</h2>
+    </header>
+    <div class="about__grid">
+      <div class="about__text reveal">
+        <p>I’m Annalise — an AI engineer based in New York. I spend my days building systems that reason, and my evenings wondering what they should be for.</p>
+        <p>I care about work that treats people as capable adults: tools that clarify rather than manipulate, and products that give a little more room than they take.</p>
+        <p>Outside of work I garden badly, read slowly, and write to figure out what I think.</p>
+      </div>
+      <dl class="about__facts reveal">
+        <div><dt>Based in</dt><dd>New York, NY</dd></div>
+        <div><dt>Working on</dt><dd>Applied AI, human-centered tools</dd></div>
+        <div><dt>Currently reading</dt><dd>Something long and slow</dd></div>
+        <div><dt>Say hello</dt><dd><a class="link link--inline" href={`mailto:${email}`}>Write a letter</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
