@@ -108,8 +108,8 @@ function flowerSVG(seed) {
   const r = seeded(seed);
   const n = 5 + Math.floor(r() * 4); // 5–8 petals
   const [c1, c2] = PALETTES[Math.floor(r() * PALETTES.length)];
-  const pr = 18 + r() * 8;
-  const dist = 24 + r() * 6;
+  const pr = 14 + r() * 4;
+  const dist = 22 + r() * 4;
   let outer = '';
   let inner = '';
   for (let i = 0; i < n; i++) {
@@ -117,7 +117,7 @@ function flowerSVG(seed) {
     outer += `<circle cx="${50 + Math.cos(a) * dist}" cy="${50 + Math.sin(a) * dist}" r="${pr}"/>`;
     inner += `<circle cx="${50 + Math.cos(a) * dist * 0.62}" cy="${50 + Math.sin(a) * dist * 0.62}" r="${pr * 0.5}"/>`;
   }
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c1}"><circle cx="50" cy="50" r="30"/>${outer}</g><g fill="${c2}">${inner}<circle cx="50" cy="50" r="16"/></g><circle cx="50" cy="50" r="5.5" fill="#c9a27e"/></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c1}"><circle cx="50" cy="50" r="26"/>${outer}</g><g fill="${c2}">${inner}<circle cx="50" cy="50" r="16"/></g><circle cx="50" cy="50" r="5.5" fill="#c9a27e"/></svg>`;
 }
 
 /* ---------- Cursor + hover preview ---------- */
@@ -133,7 +133,8 @@ if (finePointer) {
     py += (my - py) * 0.12;
     cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
     const tilt = (mx - px) * 0.05;
-    preview.style.transform = `translate3d(${px + 30}px,${py - 120}px,0) scale(${preview.classList.contains('is-on') ? 1 : 0.7}) rotate(${tilt}deg)`;
+    const x = Math.min(px + 36, innerWidth - 150);
+    preview.style.transform = `translate3d(${x}px,${py - 68}px,0) scale(${preview.classList.contains('is-on') ? 1 : 0.7}) rotate(${tilt}deg)`;
     requestAnimationFrame(loop);
   };
   document.body.classList.add('has-cursor');

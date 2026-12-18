@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 /** Prefix an internal path with the configured `base` (needed on GitHub Pages project sites). */
 export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`;
 
-export const email = 'hello@annalise.dev';
+// TODO: replace with your real email before sharing the site.
+export const email = 'your-email@example.com';
 export const links = {
   linkedin: 'https://www.linkedin.com/',
   github: 'https://github.com/asumpon',

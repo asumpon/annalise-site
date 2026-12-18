@@ -1,11 +1,9 @@
 ---
-title: "Petal"
-eyebrow: "Selected work · 2024"
-year: 2024
+title: "Project four"
+eyebrow: "Selected work"
+year: 2026
 order: 4
-dek: "Generative flower experiments — the garden on this site started here."
+dek: "A one-line description of the project goes here."
 ---
 
-A sketchbook of small procedural studies: how few shapes does it take for something to feel alive?
-
-Click the hero of this site's homepage and you are using Petal's first prototype.
+Placeholder text. Describe the project, what you built, and why.

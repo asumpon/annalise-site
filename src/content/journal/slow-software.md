@@ -1,12 +1,12 @@
 ---
-title: "Notes on slow software."
-eyebrow: "Field note"
+title: "Placeholder note title."
+eyebrow: "Note"
 kind: Note
-year: 2025
+year: 2026
 order: 4
-dek: "Software that waits for you, instead of the other way around."
+dek: "A one-line summary goes here."
 ---
 
-Fast is a feature. Slow is a posture. Some tools should take their time, because the person using them is thinking, and thinking has a pace.
+Placeholder text. Replace this with your own writing.
 
-A short list of things I'd like software to do more often: pause, ask, forget on purpose, and say “I don't know.”
+Each paragraph here becomes a paragraph on the page. Add as many as you like.

@@ -1,11 +1,9 @@
 ---
-title: "Quiet Hours"
-eyebrow: "Selected work · 2025"
-year: 2025
+title: "Project two"
+eyebrow: "Selected work"
+year: 2026
 order: 2
-dek: "An assistant that knows when not to interrupt."
+dek: "A one-line description of the project goes here."
 ---
 
-Most assistants optimize for engagement. Quiet Hours optimizes for your attention: it batches, defers, and stays silent unless something genuinely can't wait.
-
-An exercise in restraint as a design principle.
+Placeholder text. Describe the project, what you built, and why.

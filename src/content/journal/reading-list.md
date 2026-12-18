@@ -1,12 +1,12 @@
 ---
-title: "A reading list for people who build things."
-eyebrow: "Field note"
+title: "Another placeholder note title."
+eyebrow: "Note"
 kind: Note
-year: 2024
+year: 2026
 order: 5
-dek: "Books that made me a slightly better maker."
+dek: "A one-line summary goes here."
 ---
 
-Mostly not about technology. Poetry, field guides, a book on bread, and one very long novel that I will never stop recommending.
+Placeholder text. Replace this with your own writing.
 
-The common thread is attention. Everything on this list teaches you to look longer.
+Each paragraph here becomes a paragraph on the page. Add as many as you like.
